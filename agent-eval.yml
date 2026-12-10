@@ -36,27 +36,18 @@ trace:
   rules:
     record_selector:
       - "$[*]"
-    event_aliases:
-      benchmark_result: agent_end
-      result: agent_end
-      final: agent_end
-      llm: llm_call
-      tool: tool_call
-      error: error
     field_aliases:
       event_type:
-        - type
         - event_type
+        - type
         - event
         - kind
       span_id:
         - span_id
-        - spanId
         - id
         - case_id
       trace_id:
         - trace_id
-        - traceId
         - run_id
       status:
         - status
@@ -71,19 +62,29 @@ trace:
         - duration
         - latency_ms
         - elapsed_ms
+    event_aliases:
+      benchmark_result: agent_end
+      result: agent_end
+      final: agent_end
+    status_aliases:
+      PASS: Success
+      FAIL: Failed
+      ERROR: Error
     defaults:
       event_type: agent_step
       trace_id: "$run_id"
       span_id: "$trial_id"
+    include_unmapped_as_attributes: true
 
 env:
   fixed:
     PAPER_LLM: deepseek
     PAPER_LLM_MODEL: deepseek-flash
+    PAPER_BASE_URL: https://api.deepseek.com
     PAPER_KEY_ENV: PAPER_API_KEY
     PAPER_REVIEWER_LLM: deepseek
     PAPER_REVIEWER_LLM_MODEL: deepseek-v4-pro
+    PAPER_REVIEWER_BASE_URL: https://api.deepseek.com
     PAPER_REVIEWER_KEY_ENV: PAPER_API_KEY
   secrets:
     - PAPER_API_KEY
-    - PAPER_BASE_URL
