@@ -38,6 +38,42 @@ trace:
       - "$[*]"
     field_aliases:
       event_type:
+        - type
+        - event_type
+        - event
+        - kind
+      span_id:
+        - span_id
+        - spanId
+        - id
+        - case_id
+      trace_id:
+        - trace_id
+        - traceId
+        - run_id
+      status:
+        - status
+        - outcome
+        - result
+    event_aliases:
+      benchmark_result: agent_end
+      result: agent_end
+      final: agent_end
+      llm: llm_call
+      tool: tool_call
+      error: error
+    defaults:
+      event_type: agent_step
+      trace_id: "$run_id"
+      span_id: "$trial_id"
+    include_unmapped_as_attributes: true
+  schema: academic.benchmark.v1
+  normalizer: generic_alias
+  rules:
+    record_selector:
+      - "$[*]"
+    field_aliases:
+      event_type:
         - event_type
         - type
         - event
